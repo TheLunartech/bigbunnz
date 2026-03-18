@@ -1,0 +1,1981 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BigBunnz Arena | A Place Of Pleasure</title>
+  <meta
+    name="description"
+    content="BigBunnz Arena is a premium VIP community for exclusive model content, Telegram live sessions, private updates, and direct access through WhatsApp and Telegram."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg: #070707;
+      --bg-2: #101010;
+      --bg-3: #161616;
+      --surface: rgba(255,255,255,0.05);
+      --surface-2: rgba(255,255,255,0.08);
+      --card: rgba(255,255,255,0.05);
+      --border: rgba(255,255,255,0.09);
+      --text: #ffffff;
+      --muted: rgba(255,255,255,0.72);
+      --muted-2: rgba(255,255,255,0.5);
+      --accent: #ff4f87;
+      --accent-2: #ff7aa6;
+      --shadow: 0 18px 50px rgba(0,0,0,0.28);
+      --shadow-lg: 0 30px 70px rgba(0,0,0,0.42);
+      --max: 1240px;
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f7f7fb;
+      --bg-2: #ffffff;
+      --bg-3: #ffffff;
+      --surface: rgba(10,10,10,0.04);
+      --surface-2: rgba(10,10,10,0.07);
+      --card: #ffffff;
+      --border: rgba(10,10,10,0.08);
+      --text: #121212;
+      --muted: rgba(18,18,18,0.72);
+      --muted-2: rgba(18,18,18,0.5);
+      --shadow: 0 18px 45px rgba(19, 24, 32, 0.09);
+      --shadow-lg: 0 28px 60px rgba(19, 24, 32, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255,79,135,0.11), transparent 24%),
+        radial-gradient(circle at top right, rgba(255,122,166,0.09), transparent 22%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background .3s ease, color .3s ease;
+    }
+
+    body.age-gate-active {
+      overflow: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img,
+    video {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    /* ---------- PREMIUM ANIMATIONS ---------- */
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 rgba(255,79,135,0); }
+      50% { box-shadow: 0 0 30px rgba(255,79,135,.18); }
+    }
+
+    @keyframes softShine {
+      0% { transform: translateX(-140%); opacity: 0; }
+      20% { opacity: .25; }
+      100% { transform: translateX(140%); opacity: 0; }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(28px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-28px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes fadeRight {
+      from {
+        opacity: 0;
+        transform: translateX(28px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes scaleIn {
+      from {
+        opacity: 0;
+        transform: scale(.96);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 70px 0 38px;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(55px);
+      opacity: .55;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero::before {
+      width: 260px;
+      height: 260px;
+      background: rgba(255,79,135,.14);
+      top: 30px;
+      left: -50px;
+      animation: floatY 8s ease-in-out infinite;
+    }
+
+    .hero::after {
+      width: 220px;
+      height: 220px;
+      background: rgba(255,122,166,.12);
+      right: -40px;
+      bottom: 20px;
+      animation: floatY 10s ease-in-out infinite reverse;
+    }
+
+    .hero-wrap {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.06fr .94fr;
+      gap: 24px;
+    }
+
+    .btn,
+    .nav-cta,
+    .theme-toggle,
+    .hamburger,
+    .action-btn {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::after,
+    .nav-cta::after,
+    .action-btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        100deg,
+        transparent 0%,
+        rgba(255,255,255,.06) 40%,
+        rgba(255,255,255,.18) 50%,
+        rgba(255,255,255,.06) 60%,
+        transparent 100%
+      );
+      transform: translateX(-140%);
+      pointer-events: none;
+    }
+
+    .btn:hover::after,
+    .nav-cta:hover::after,
+    .action-btn:hover::after {
+      animation: softShine .9s ease;
+    }
+
+    .btn:hover,
+    .nav-cta:hover,
+    .theme-toggle:hover,
+    .action-btn:hover,
+    .quick-link:hover,
+    .model-card:hover,
+    .about-card:hover,
+    .stat:hover,
+    .footer-box:hover,
+    .cta-strip:hover {
+      box-shadow: 0 24px 60px rgba(0,0,0,.22);
+    }
+
+    .brand-logo img,
+    .footer-logo img {
+      animation: floatY 7s ease-in-out infinite;
+    }
+
+    .quick-icon-wrap {
+      animation: pulseGlow 5s ease-in-out infinite;
+    }
+
+    .quick-link:nth-child(2) .quick-icon-wrap {
+      animation-delay: .5s;
+    }
+
+    .quick-link:nth-child(3) .quick-icon-wrap {
+      animation-delay: 1s;
+    }
+
+    .quick-link:nth-child(4) .quick-icon-wrap {
+      animation-delay: 1.5s;
+    }
+
+    .model-badge {
+      animation: floatY 5s ease-in-out infinite;
+    }
+
+    .model-media video {
+      transition: transform .7s ease, filter .4s ease;
+    }
+
+    .model-card:hover .model-media video {
+      transform: scale(1.04);
+      filter: saturate(1.08);
+    }
+
+    .stat,
+    .about-card,
+    .quick-link,
+    .model-card,
+    .cta-strip,
+    .footer-box,
+    .section-head,
+    .vip-card,
+    .brand,
+    .nav-links a,
+    .footer-links a,
+    .hero-main,
+    .hero-side {
+      transition:
+        transform .28s ease,
+        background .28s ease,
+        border-color .28s ease,
+        box-shadow .28s ease,
+        opacity .28s ease;
+    }
+
+    .stat:hover,
+    .about-card:hover,
+    .quick-link:hover,
+    .cta-strip:hover {
+      transform: translateY(-4px);
+    }
+
+    .nav-links a,
+    .footer-links a {
+      position: relative;
+    }
+
+    .nav-links a::after,
+    .footer-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      transition: width .28s ease;
+    }
+
+    .nav-links a:hover::after,
+    .footer-links a:hover::after {
+      width: 100%;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .75s ease, transform .75s ease;
+    }
+
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-28px);
+      transition: opacity .75s ease, transform .75s ease;
+    }
+
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(28px);
+      transition: opacity .75s ease, transform .75s ease;
+    }
+
+    .reveal-scale {
+      opacity: 0;
+      transform: scale(.96);
+      transition: opacity .75s ease, transform .75s ease;
+    }
+
+    .reveal.is-visible,
+    .reveal-left.is-visible,
+    .reveal-right.is-visible,
+    .reveal-scale.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    .stagger-1 { transition-delay: .06s; }
+    .stagger-2 { transition-delay: .12s; }
+    .stagger-3 { transition-delay: .18s; }
+    .stagger-4 { transition-delay: .24s; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
+      transition: background .3s ease, border-color .3s ease, box-shadow .3s ease;
+    }
+
+    .site-header.scrolled {
+      box-shadow: 0 10px 35px rgba(0,0,0,.18);
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+    }
+
+    /* AGE GATE */
+    .age-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: rgba(0,0,0,.84);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .age-gate.hidden {
+      display: none;
+    }
+
+    .age-gate-card {
+      width: min(560px, 100%);
+      background: var(--bg-3);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      box-shadow: var(--shadow-lg);
+      padding: 34px;
+      text-align: center;
+      animation: scaleIn .6s ease both;
+    }
+
+    .age-gate-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255,79,135,.12);
+      color: var(--accent-2);
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      border: 1px solid rgba(255,255,255,.08);
+    }
+
+    .age-gate-card h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1;
+      letter-spacing: -.04em;
+      margin-bottom: 14px;
+    }
+
+    .age-gate-card > p {
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    .age-gate-points {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 22px;
+      text-align: left;
+    }
+
+    .age-gate-point {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .age-gate-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .age-gate-card small {
+      display: block;
+      color: var(--muted-2);
+      line-height: 1.6;
+    }
+
+    .nav {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-logo,
+    .footer-logo {
+      width: 160px;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .brand-logo img,
+    .footer-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: left center;
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 1rem;
+      line-height: 1.05;
+    }
+
+    .brand-text span {
+      color: var(--muted-2);
+      font-size: .8rem;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: .95rem;
+      transition: .25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-cta,
+    .theme-toggle,
+    .hamburger {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      min-height: 46px;
+      padding: 0 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .25s ease;
+    }
+
+    .nav-cta {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border-color: transparent;
+      color: white;
+    }
+
+    .theme-toggle:hover,
+    .hamburger:hover {
+      background: var(--surface-2);
+    }
+
+    .hamburger {
+      display: none;
+      width: 46px;
+      padding: 0;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .mobile-menu {
+      display: none;
+      padding: 0 0 18px;
+    }
+
+    .mobile-menu-inner {
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 20px;
+      padding: 14px;
+      display: grid;
+      gap: 10px;
+      box-shadow: var(--shadow);
+      animation: fadeUp .35s ease both;
+    }
+
+    .mobile-menu a,
+    .mobile-menu button {
+      min-height: 48px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .mobile-menu .mobile-cta {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: white;
+      border-color: transparent;
+    }
+
+    .hero-main,
+    .hero-side,
+    .about-card,
+    .model-card,
+    .footer-box,
+    .cta-strip,
+    .modal-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-main,
+    .hero-side {
+      border-radius: var(--radius-xl);
+      padding: 32px;
+    }
+
+    .hero-main.is-visible {
+      animation: fadeLeft .9s ease both;
+    }
+
+    .hero-side.is-visible {
+      animation: fadeRight 1s ease .12s both;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: .86rem;
+      margin-bottom: 18px;
+      animation: scaleIn .8s ease .1s both;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 4vw, 4.5rem);
+      line-height: .96;
+      letter-spacing: -.04em;
+      margin-bottom: 16px;
+      max-width: 760px;
+      animation: fadeUp .9s ease .16s both;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 680px;
+      margin-bottom: 24px;
+      animation: fadeUp .9s ease .26s both;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      animation: fadeUp .9s ease .36s both;
+    }
+
+    .btn {
+      min-height: 50px;
+      padding: 0 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-family: inherit;
+      transition: .25s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: white;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      animation: fadeUp .9s ease .46s both;
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+    }
+
+    .stat span {
+      color: var(--muted-2);
+      font-size: .92rem;
+    }
+
+    .vip-card h3 {
+      margin-bottom: 8px;
+      font-size: 1.16rem;
+    }
+
+    .vip-card p {
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .quick-links {
+      display: grid;
+      gap: 12px;
+    }
+
+    .quick-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      transition: .25s ease;
+    }
+
+    .quick-link:hover {
+      transform: translateY(-2px);
+      background: var(--surface-2);
+    }
+
+    .quick-link-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .quick-icon-wrap {
+      width: 68px;
+      height: 68px;
+      min-width: 68px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .quick-icon-wrap img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .quick-icon-wrap.whatsapp {
+      background: rgba(37,211,102,.12);
+    }
+
+    .quick-icon-wrap.telegram {
+      background: rgba(38,165,228,.12);
+    }
+
+    .quick-icon-wrap.xicon {
+      background: rgba(255,255,255,.08);
+    }
+
+    html[data-theme="light"] .quick-icon-wrap.xicon {
+      background: rgba(0,0,0,.08);
+    }
+
+    .quick-link-text {
+      min-width: 0;
+    }
+
+    .quick-link-text strong {
+      display: block;
+      font-size: 1rem;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .quick-link-text span {
+      display: block;
+      color: var(--muted-2);
+      font-size: .88rem;
+      line-height: 1.45;
+    }
+
+    .quick-link-arrow {
+      font-size: 20px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .section {
+      padding: 34px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.7rem, 2vw, 2.5rem);
+      line-height: 1;
+      letter-spacing: -.03em;
+      margin-bottom: 8px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      max-width: 800px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .about-card {
+      border-radius: var(--radius-lg);
+      padding: 26px;
+    }
+
+    .about-card h3 {
+      margin-bottom: 10px;
+      font-size: 1.15rem;
+    }
+
+    .about-card p,
+    .about-card li {
+      color: var(--muted);
+    }
+
+    .about-card ul {
+      padding-left: 18px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .models-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .model-card {
+      border-radius: 22px;
+      overflow: hidden;
+      transition: .28s ease;
+    }
+
+    .model-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .model-media {
+      position: relative;
+      aspect-ratio: 4 / 4.6;
+      overflow: hidden;
+      background: #141414;
+    }
+
+    .model-media video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .model-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 2;
+      font-size: .76rem;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(0,0,0,.45);
+      color: white;
+      border: 1px solid rgba(255,255,255,.13);
+      backdrop-filter: blur(8px);
+    }
+
+    .model-body {
+      padding: 18px;
+    }
+
+    .model-top {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .model-name {
+      font-size: 1.06rem;
+      font-weight: 800;
+      letter-spacing: -.02em;
+    }
+
+    .model-tag {
+      font-size: .76rem;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .model-location {
+      color: var(--muted-2);
+      font-size: .87rem;
+      margin-bottom: 8px;
+    }
+
+    .model-body p {
+      color: var(--muted);
+      font-size: .93rem;
+      min-height: 100px;
+      margin-bottom: 14px;
+    }
+
+    .price-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .price-pill {
+      font-size: .82rem;
+      border-radius: 999px;
+      padding: 8px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .model-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .action-btn {
+      min-height: 46px;
+      border-radius: 12px;
+      border: none;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-incall {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outcall {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: white;
+    }
+
+    .cta-strip {
+      margin-top: 22px;
+      border-radius: 24px;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .cta-strip h3 {
+      margin-bottom: 6px;
+      font-size: 1.3rem;
+    }
+
+    .cta-strip p {
+      color: var(--muted);
+      max-width: 760px;
+    }
+
+    /* BOOKING MODAL */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.72);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1200;
+      padding: 20px;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-box {
+      width: min(680px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-3);
+      border-radius: 22px;
+      padding: 28px;
+      position: relative;
+      box-shadow: var(--shadow-lg);
+      animation: fadeUp .35s ease both;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    .modal-box h3 {
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+    }
+
+    .modal-box p {
+      color: var(--muted);
+      margin-bottom: 18px;
+      font-size: .95rem;
+    }
+
+    .modal-price {
+      margin: 6px 0 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-weight: 700;
+    }
+
+    .booking-form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .booking-form .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .form-group {
+      margin-bottom: 0;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 7px;
+      font-size: .92rem;
+      font-weight: 600;
+    }
+
+    .form-control {
+      width: 100%;
+      min-height: 52px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0 14px;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .form-control::placeholder {
+      color: var(--muted-2);
+    }
+
+    html[data-theme="light"] .form-control {
+      background: #fff;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    footer {
+      padding: 34px 0 48px;
+      margin-top: 22px;
+    }
+
+    .footer-box {
+      border-radius: 24px;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .footer-copy p {
+      color: var(--muted-2);
+      font-size: .92rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    @media (max-width: 1100px) {
+      .hero-wrap,
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .models-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 920px) {
+      .modal {
+        padding: 16px;
+        align-items: flex-end;
+      }
+
+      .modal-box {
+        width: 100%;
+        max-height: 88vh;
+        padding: 22px;
+        border-radius: 22px 22px 0 0;
+      }
+
+      .booking-form .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-box {
+        padding: 22px;
+      }
+    }
+
+    @media (max-width: 840px) {
+      .nav-links,
+      .nav-cta {
+        display: none;
+      }
+
+      .hamburger {
+        display: inline-flex;
+      }
+
+      .mobile-menu.show {
+        display: block;
+      }
+
+      .hero-main,
+      .hero-side,
+      .about-card,
+      .footer-box,
+      .cta-strip {
+        padding: 22px;
+      }
+
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .models-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .age-gate {
+        padding: 16px;
+      }
+
+      .age-gate-card {
+        padding: 24px 18px;
+        border-radius: 22px;
+      }
+
+      .age-gate-actions {
+        grid-template-columns: 1fr;
+      }
+
+      .container {
+        width: min(var(--max), calc(100% - 20px));
+      }
+
+      .brand-text,
+      .footer-copy {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 40px;
+      }
+
+      .hero h1 {
+        font-size: 2.05rem;
+      }
+
+      .models-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .model-body p {
+        min-height: auto;
+      }
+
+      .model-actions,
+      .form-actions {
+        grid-template-columns: 1fr;
+      }
+
+      .modal {
+        padding: 0;
+      }
+
+      .modal-box {
+        width: 100%;
+        max-height: 92vh;
+        height: auto;
+        padding: 18px;
+        border-radius: 20px 20px 0 0;
+      }
+
+      .form-control {
+        font-size: 16px;
+      }
+
+      .form-actions .btn {
+        width: 100%;
+      }
+
+      .footer-box {
+        gap: 18px;
+      }
+
+      .quick-link {
+        padding: 16px;
+      }
+
+      .quick-icon-wrap {
+        width: 56px;
+        height: 56px;
+        min-width: 56px;
+      }
+
+      .quick-icon-wrap img {
+        width: 28px;
+        height: 28px;
+      }
+
+      .quick-link-text strong {
+        font-size: .95rem;
+      }
+
+      .quick-link-text span {
+        font-size: .82rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+
+      .reveal,
+      .reveal-left,
+      .reveal-right,
+      .reveal-scale {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- AGE GATE -->
+  <div class="age-gate" id="ageGate">
+    <div class="age-gate-card">
+      <div class="age-gate-badge">18+ Only</div>
+      <h2>Adults Only</h2>
+      <p>
+        This website contains adult-oriented content and is intended strictly for persons aged 18 and above.
+        By entering, you confirm that you are at least 18 years old and legally allowed to view this content in your location.
+      </p>
+
+      <div class="age-gate-points">
+        <div class="age-gate-point">You must be 18 years or older.</div>
+        <div class="age-gate-point">You agree to enter at your own discretion.</div>
+        <div class="age-gate-point">If you are under 18, you must leave this website.</div>
+      </div>
+
+      <div class="age-gate-actions">
+        <button class="btn btn-primary" id="enterSiteBtn" type="button">I am 18+ Enter</button>
+        <button class="btn btn-secondary" id="leaveSiteBtn" type="button">Decline</button>
+      </div>
+
+      <small>By clicking “I am 18+ Enter”, you confirm that you meet the age requirement.</small>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="nav">
+        <a href="#" class="brand" aria-label="BigBunnz Arena home">
+          <div class="brand-logo">
+            <img src="images/background/logobigbunnz-removebg-preview.png" alt="BigBunnz Arena Logo" />
+          </div>
+        </a>
+
+        <div class="nav-right">
+          <nav class="nav-links">
+            <a href="#about">About</a>
+            <a href="#models">Profiles</a>
+            <a href="#vip">VIP Access</a>
+            <a href="https://x.com/mzzbunss?s=21" target="_blank" rel="noopener">X</a>
+          </nav>
+
+          <button class="theme-toggle" id="themeToggle" type="button">☀️ / 🌙</button>
+          <a class="nav-cta" href="https://wa.me/233592704633" target="_blank" rel="noopener">WhatsApp VIP</a>
+          <button class="hamburger" id="hamburger" type="button" aria-label="Open menu">☰</button>
+        </div>
+      </div>
+
+      <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-inner">
+          <a href="#about">About</a>
+          <a href="#models">Profiles</a>
+          <a href="#vip">VIP Access</a>
+          <a href="https://t.me/bigbunnz" target="_blank" rel="noopener">Telegram</a>
+          <a href="https://x.com/mzzbunss?s=21" target="_blank" rel="noopener">X</a>
+          <a class="mobile-cta" href="https://wa.me/233592704633" target="_blank" rel="noopener">WhatsApp VIP</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-wrap">
+        <div class="hero-main reveal-left is-visible">
+          <div class="eyebrow">Exclusive updates • premium content • live sessions</div>
+          <h1>BigBunnz Arena brings premium profiles, VIP access, and private content into one polished experience.</h1>
+          <p>
+            BigBunnz Arena is a premium lifestyle and VIP community built around elegance,
+            presentation, exclusivity, and direct connection. Explore featured profiles,
+            join the Telegram content channel, catch Telegram live sessions, and contact the team directly through WhatsApp.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://wa.me/233592704633" target="_blank" rel="noopener">Book Through WhatsApp</a>
+            <a class="btn btn-secondary" href="https://t.me/bigbunnz" target="_blank" rel="noopener">Join Telegram</a>
+            <a class="btn btn-secondary" href="https://x.com/mzzbunss?s=21" target="_blank" rel="noopener">Follow on X</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat reveal stagger-1">
+              <strong>30+</strong>
+              <span>Premium profiles in the network</span>
+            </div>
+            <div class="stat reveal stagger-2">
+              <strong>VIP</strong>
+              <span>Telegram content and private updates</span>
+            </div>
+            <div class="stat reveal stagger-3">
+              <strong>Live</strong>
+              <span>Telegram live sessions for members</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-side reveal-right is-visible" id="vip">
+          <div class="vip-card">
+            <h3>VIP Access Points</h3>
+            <p>
+              Use WhatsApp for direct booking inquiries, Telegram for premium content access,
+              and Telegram live sessions for real-time engagement.
+            </p>
+
+            <div class="quick-links">
+              <a class="quick-link reveal stagger-1" href="https://wa.me/233592704633" target="_blank" rel="noopener">
+                <div class="quick-link-left">
+                  <div class="quick-icon-wrap whatsapp">
+                    <img src="images/background/whatsapp.png" alt="WhatsApp">
+                  </div>
+                  <div class="quick-link-text">
+                    <strong>WhatsApp VIP Booking</strong>
+                    <span>Direct contact through 0592704633</span>
+                  </div>
+                </div>
+                <div class="quick-link-arrow">↗</div>
+              </a>
+
+              <a class="quick-link reveal stagger-2" href="https://t.me/bigbunnz" target="_blank" rel="noopener">
+                <div class="quick-link-left">
+                  <div class="quick-icon-wrap telegram">
+                    <img src="images/background/telegram.png" alt="Telegram">
+                  </div>
+                  <div class="quick-link-text">
+                    <strong>Telegram Content Channel</strong>
+                    <span>Exclusive premium content and updates</span>
+                  </div>
+                </div>
+                <div class="quick-link-arrow">↗</div>
+              </a>
+
+              <a class="quick-link reveal stagger-3" href="https://t.me/bigbunnz" target="_blank" rel="noopener">
+                <div class="quick-link-left">
+                  <div class="quick-icon-wrap telegram">
+                    <img src="images/background/telegram.png" alt="Telegram Live">
+                  </div>
+                  <div class="quick-link-text">
+                    <strong>Telegram Live Sessions</strong>
+                    <span>Join live sessions and community moments</span>
+                  </div>
+                </div>
+                <div class="quick-link-arrow">↗</div>
+              </a>
+
+              <a class="quick-link reveal stagger-4" href="https://x.com/mzzbunss?s=21" target="_blank" rel="noopener">
+                <div class="quick-link-left">
+                  <div class="quick-icon-wrap xicon">
+                    <img src="images/background/twitter.png" alt="X">
+                  </div>
+                  <div class="quick-link-text">
+                    <strong>X Updates</strong>
+                    <span>Follow for drops and announcements</span>
+                  </div>
+                </div>
+                <div class="quick-link-arrow">↗</div>
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>About BigBunnz Arena</h2>
+            <p>
+              A refined premium space for discovery, private access, elegant profiles, and a more direct community experience.
+            </p>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-card reveal-left">
+            <h3>Brand Bio</h3>
+            <p>
+              BigBunnz Arena is a premium VIP platform connecting audiences to a curated circle of confident,
+              stylish, and well-presented models. The brand is built around discretion, presentation,
+              exclusivity, and a more intimate digital experience through private channels and direct communication.
+            </p>
+            <p style="margin-top:12px;">
+              From featured profiles to Telegram content drops and live sessions, BigBunnz Arena is designed
+              to feel private, elevated, and community-driven.
+            </p>
+          </div>
+
+          <div class="about-card reveal-right">
+            <h3>What Members Enjoy</h3>
+            <ul>
+              <li>Direct booking inquiry access through WhatsApp.</li>
+              <li>Premium Telegram content channel for updates and exclusives.</li>
+              <li>Telegram live sessions for real-time interaction.</li>
+              <li>Featured profile cards with polished presentation.</li>
+              <li>Dark and light mode for a more classic experience.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="models">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>Featured Profiles</h2>
+            <p>
+              Each profile now uses a single video instead of image carousel. Replace each video file with your own assets later.
+            </p>
+          </div>
+        </div>
+
+        <div class="models-grid">
+          <article class="model-card reveal-scale stagger-1">
+            <div class="model-media">
+              <video autoplay muted loop playsinline preload="metadata">
+                <source src="assets/models/model-1.mp4" type="video/mp4">
+              </video>
+              <div class="model-badge">Featured</div>
+            </div>
+            <div class="model-body">
+              <div class="model-top">
+                <div class="model-name">Vanessa</div>
+                <div class="model-tag">Elegant</div>
+              </div>
+              <div class="model-location">Studio base: East Legon, Accra</div>
+              <p>Graceful, confident, and polished. Vanessa brings a calm aura and refined presence that makes her one of the most memorable faces in the circle.</p>
+              <div class="price-row">
+                <div class="price-pill">Short Session: GH₵ 800</div>
+                <div class="price-pill">Night Session: GH₵ 2,500</div>
+              </div>
+              <div class="model-actions">
+                <button class="action-btn btn-incall" onclick="openBooking('Vanessa','studio','East Legon, Accra','GH₵ 800','GH₵ 2,500')">Book Studio</button>
+                <button class="action-btn btn-outcall" onclick="openBooking('Vanessa','location','East Legon, Accra','GH₵ 800','GH₵ 2,500')">Book On-Location</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="model-card reveal-scale stagger-2">
+            <div class="model-media">
+              <video autoplay muted loop playsinline preload="metadata">
+                <source src="assets/models/model-2.mp4" type="video/mp4">
+              </video>
+              <div class="model-badge">Popular</div>
+            </div>
+            <div class="model-body">
+              <div class="model-top">
+                <div class="model-name">Amanda</div>
+                <div class="model-tag">Vibrant</div>
+              </div>
+              <div class="model-location">Studio base: Airport, Accra</div>
+              <p>Amanda is lively, radiant, and full of magnetic energy. She carries a playful confidence that makes every appearance feel exciting and stylish.</p>
+              <div class="price-row">
+                <div class="price-pill">Short Session: GH₵ 700</div>
+                <div class="price-pill">Night Session: GH₵ 2,300</div>
+              </div>
+              <div class="model-actions">
+                <button class="action-btn btn-incall" onclick="openBooking('Amanda','studio','Airport, Accra','GH₵ 700','GH₵ 2,300')">Book Studio</button>
+                <button class="action-btn btn-outcall" onclick="openBooking('Amanda','location','Airport, Accra','GH₵ 700','GH₵ 2,300')">Book On-Location</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="model-card reveal-scale stagger-3">
+            <div class="model-media">
+              <video autoplay muted loop playsinline preload="metadata">
+                <source src="assets/models/model-3.mp4" type="video/mp4">
+              </video>
+              <div class="model-badge">VIP</div>
+            </div>
+            <div class="model-body">
+              <div class="model-top">
+                <div class="model-name">Nadia</div>
+                <div class="model-tag">Classy</div>
+              </div>
+              <div class="model-location">Studio base: Cantonments, Accra</div>
+              <p>Nadia is poised, soft-spoken, and deeply captivating. Her style leans timeless and elegant, perfect for an audience that appreciates confidence.</p>
+              <div class="price-row">
+                <div class="price-pill">Short Session: GH₵ 850</div>
+                <div class="price-pill">Night Session: GH₵ 2,700</div>
+              </div>
+              <div class="model-actions">
+                <button class="action-btn btn-incall" onclick="openBooking('Nadia','studio','Cantonments, Accra','GH₵ 850','GH₵ 2,700')">Book Studio</button>
+                <button class="action-btn btn-outcall" onclick="openBooking('Nadia','location','Cantonments, Accra','GH₵ 850','GH₵ 2,700')">Book On-Location</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="model-card reveal-scale stagger-4">
+            <div class="model-media">
+              <video autoplay muted loop playsinline preload="metadata">
+                <source src="assets/models/model-4.mp4" type="video/mp4">
+              </video>
+              <div class="model-badge">Live</div>
+            </div>
+            <div class="model-body">
+              <div class="model-top">
+                <div class="model-name">Tiana</div>
+                <div class="model-tag">Playful</div>
+              </div>
+              <div class="model-location">Studio base: Osu, Accra</div>
+              <p>Fun, expressive, and full of spark, Tiana adds bright personality to the brand and stands out for her naturally engaging vibe.</p>
+              <div class="price-row">
+                <div class="price-pill">Short Session: GH₵ 650</div>
+                <div class="price-pill">Night Session: GH₵ 2,100</div>
+              </div>
+              <div class="model-actions">
+                <button class="action-btn btn-incall" onclick="openBooking('Tiana','studio','Osu, Accra','GH₵ 650','GH₵ 2,100')">Book Studio</button>
+                <button class="action-btn btn-outcall" onclick="openBooking('Tiana','location','Osu, Accra','GH₵ 650','GH₵ 2,100')">Book On-Location</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="cta-strip reveal">
+          <div>
+            <h3>Want the full premium experience?</h3>
+            <p>
+              Join the Telegram content channel for exclusive drops, tap into Telegram live sessions,
+              or use WhatsApp for direct VIP inquiries and bookings.
+            </p>
+          </div>
+
+          <div class="hero-actions" style="margin:0;">
+            <a class="btn btn-primary" href="https://wa.me/233592704633" target="_blank" rel="noopener">WhatsApp VIP</a>
+            <a class="btn btn-secondary" href="https://t.me/bigbunnz" target="_blank" rel="noopener">Telegram Channel</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-box reveal">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <img src="images/background/logobigbunnz-removebg-preview.png" alt="BigBunnz Arena Logo" />
+          </div>
+          <div class="footer-copy">
+            <p>BigBunnz Arena — premium VIP community, exclusive content, and live session access.</p>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <a href="#about">About</a>
+          <a href="#models">Profiles</a>
+          <a href="https://wa.me/233592704633" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="https://t.me/bigbunnz" target="_blank" rel="noopener">Telegram</a>
+          <a href="https://x.com/mzzbunss?s=21" target="_blank" rel="noopener">X</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal" id="bookingModal" aria-hidden="true">
+    <div class="modal-box">
+      <button class="modal-close" aria-label="Close" onclick="closeBooking()">×</button>
+      <h3 id="modalTitle">Booking</h3>
+      <p id="modalIntro">Complete the booking details and continue to WhatsApp.</p>
+
+      <div class="modal-price" id="modalPriceBox">Selected price: —</div>
+
+      <form class="booking-form" onsubmit="event.preventDefault(); sendBookingToWhatsApp();">
+        <div class="form-group">
+          <label for="bookingType">Booking Type</label>
+          <select class="form-control" id="bookingType" onchange="handleBookingTypeChange()">
+            <option value="studio">Studio Booking</option>
+            <option value="location">On-Location Booking</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="sessionPlan">Session Plan</label>
+          <select class="form-control" id="sessionPlan" onchange="updateDisplayedPrice()">
+            <option value="Short Session">Short Session</option>
+            <option value="Night Session">Night Session</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="bookingDate">Date</label>
+            <input class="form-control" type="date" id="bookingDate" />
+          </div>
+          <div class="form-group">
+            <label for="bookingTime">Time</label>
+            <input class="form-control" type="time" id="bookingTime" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="visitorName">Your Name</label>
+          <input class="form-control" type="text" id="visitorName" placeholder="Enter your name" />
+        </div>
+
+        <div class="form-group hidden" id="clientLocationWrap">
+          <label for="clientLocation">Your Location</label>
+          <input class="form-control" type="text" id="clientLocation" placeholder="Enter your location" />
+        </div>
+
+        <div class="form-group" id="studioLocationWrap">
+          <label for="studioLocation">Studio Location</label>
+          <input class="form-control" type="text" id="studioLocation" readonly />
+        </div>
+
+        <div class="form-group">
+          <label for="visitorNote">Extra Note</label>
+          <input class="form-control" type="text" id="visitorNote" placeholder="Any extra note" />
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">Continue to WhatsApp</button>
+          <a class="btn btn-secondary" href="https://t.me/bigbunnz" target="_blank" rel="noopener">Open Telegram</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const htmlEl = document.documentElement;
+    const themeToggle = document.getElementById("themeToggle");
+    const savedTheme = localStorage.getItem("bigbunnz-theme");
+    if (savedTheme) htmlEl.setAttribute("data-theme", savedTheme);
+
+    themeToggle.addEventListener("click", () => {
+      const current = htmlEl.getAttribute("data-theme") === "light" ? "dark" : "light";
+      htmlEl.setAttribute("data-theme", current);
+      localStorage.setItem("bigbunnz-theme", current);
+    });
+
+    const hamburger = document.getElementById("hamburger");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    hamburger.addEventListener("click", () => {
+      mobileMenu.classList.toggle("show");
+      hamburger.textContent = mobileMenu.classList.contains("show") ? "✕" : "☰";
+    });
+
+    document.querySelectorAll('.mobile-menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('show');
+        hamburger.textContent = "☰";
+      });
+    });
+
+    // Sticky header polish
+    const siteHeader = document.querySelector(".site-header");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 18) {
+        siteHeader.classList.add("scrolled");
+      } else {
+        siteHeader.classList.remove("scrolled");
+      }
+    });
+
+    // AGE GATE
+    const ageGate = document.getElementById('ageGate');
+    const enterSiteBtn = document.getElementById('enterSiteBtn');
+    const leaveSiteBtn = document.getElementById('leaveSiteBtn');
+
+    function showAgeGate() {
+      if (!localStorage.getItem('bigbunnz-age-verified')) {
+        document.body.classList.add('age-gate-active');
+        ageGate.classList.remove('hidden');
+      } else {
+        ageGate.classList.add('hidden');
+        document.body.classList.remove('age-gate-active');
+      }
+    }
+
+    enterSiteBtn.addEventListener('click', () => {
+      localStorage.setItem('bigbunnz-age-verified', 'true');
+      ageGate.classList.add('hidden');
+      document.body.classList.remove('age-gate-active');
+    });
+
+    leaveSiteBtn.addEventListener('click', () => {
+      window.location.href = 'https://google.com';
+    });
+
+    showAgeGate();
+
+    let bookingData = {
+      profile: "",
+      bookingType: "studio",
+      studioLocation: "",
+      shortPrice: "",
+      nightPrice: ""
+    };
+
+    function openBooking(profile, bookingType, studioLocation, shortPrice, nightPrice) {
+      bookingData = { profile, bookingType, studioLocation, shortPrice, nightPrice };
+
+      document.getElementById("modalTitle").textContent = `Book ${profile}`;
+      document.getElementById("bookingType").value = bookingType;
+      document.getElementById("studioLocation").value = studioLocation;
+      document.getElementById("sessionPlan").value = "Short Session";
+      document.getElementById("bookingModal").classList.add("active");
+      document.body.style.overflow = "hidden";
+
+      handleBookingTypeChange();
+      updateDisplayedPrice();
+    }
+
+    function closeBooking() {
+      document.getElementById("bookingModal").classList.remove("active");
+      document.body.style.overflow = "";
+    }
+
+    function handleBookingTypeChange() {
+      const type = document.getElementById("bookingType").value;
+      const clientLocationWrap = document.getElementById("clientLocationWrap");
+      const studioLocationWrap = document.getElementById("studioLocationWrap");
+
+      if (type === "location") {
+        clientLocationWrap.classList.remove("hidden");
+        studioLocationWrap.classList.add("hidden");
+      } else {
+        clientLocationWrap.classList.add("hidden");
+        studioLocationWrap.classList.remove("hidden");
+      }
+    }
+
+    function updateDisplayedPrice() {
+      const sessionPlan = document.getElementById("sessionPlan").value;
+      const price = sessionPlan === "Night Session" ? bookingData.nightPrice : bookingData.shortPrice;
+      document.getElementById("modalPriceBox").textContent = `Selected price: ${price}`;
+    }
+
+    function sendBookingToWhatsApp() {
+      const bookingType = document.getElementById("bookingType").value;
+      const sessionPlan = document.getElementById("sessionPlan").value;
+      const bookingDate = document.getElementById("bookingDate").value || "Not provided";
+      const bookingTime = document.getElementById("bookingTime").value || "Not provided";
+      const visitorName = document.getElementById("visitorName").value.trim() || "Not provided";
+      const clientLocation = document.getElementById("clientLocation").value.trim() || "Not provided";
+      const visitorNote = document.getElementById("visitorNote").value.trim() || "None";
+      const selectedPrice = sessionPlan === "Night Session" ? bookingData.nightPrice : bookingData.shortPrice;
+
+      const locationLine =
+        bookingType === "studio"
+          ? `Studio location: ${bookingData.studioLocation}`
+          : `Client location: ${clientLocation}`;
+
+      const message =
+`Hello BigBunnz Arena,
+I want to make a booking.
+
+Profile: ${bookingData.profile}
+Booking type: ${bookingType === "studio" ? "Studio Booking" : "On-Location Booking"}
+Session plan: ${sessionPlan}
+Price: ${selectedPrice}
+Date: ${bookingDate}
+Time: ${bookingTime}
+Name: ${visitorName}
+${locationLine}
+Extra note: ${visitorNote}
+
+Please confirm availability and next steps.`;
+
+      const whatsappUrl = `https://wa.me/233592704633?text=${encodeURIComponent(message)}`;
+      window.open(whatsappUrl, "_blank");
+    }
+
+    window.addEventListener("click", function (e) {
+      const modal = document.getElementById("bookingModal");
+      if (e.target === modal) closeBooking();
+    });
+
+    window.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        closeBooking();
+        mobileMenu.classList.remove("show");
+        hamburger.textContent = "☰";
+      }
+    });
+
+    // Scroll reveal
+    const revealItems = document.querySelectorAll(
+      ".reveal, .reveal-left, .reveal-right, .reveal-scale"
+    );
+
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.14,
+        rootMargin: "0px 0px -40px 0px"
+      }
+    );
+
+    revealItems.forEach((item) => {
+      if (!item.classList.contains("is-visible")) {
+        revealObserver.observe(item);
+      }
+    });
+
+    // Slight parallax for hero blocks
+    const heroMain = document.querySelector(".hero-main");
+    const heroSide = document.querySelector(".hero-side");
+
+    window.addEventListener("mousemove", (e) => {
+      if (window.innerWidth <= 840) return;
+
+      const x = (e.clientX / window.innerWidth - 0.5) * 8;
+      const y = (e.clientY / window.innerHeight - 0.5) * 8;
+
+      if (heroMain) {
+        heroMain.style.transform = `translate3d(${x * -0.4}px, ${y * -0.4}px, 0)`;
+      }
+
+      if (heroSide) {
+        heroSide.style.transform = `translate3d(${x * 0.35}px, ${y * 0.35}px, 0)`;
+      }
+    });
+
+    window.addEventListener("mouseleave", () => {
+      if (heroMain) heroMain.style.transform = "";
+      if (heroSide) heroSide.style.transform = "";
+    });
+  </script>
+</body>
+</html>
